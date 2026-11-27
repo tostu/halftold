@@ -1,4 +1,5 @@
-import { movies as allMovies, type Movie } from '#lib/data/movies.js';
+import { decodeHints, hashId, type Puzzle } from '#lib/puzzle.js';
+import type { Title } from '#lib/titles.js';
 
 export const MAX_GUESSES = 3;
 /** Points for a correct guess on description 1, 2, 3. */
@@ -12,7 +13,9 @@ type Status = 'playing' | 'won' | 'lost';
 type Stored = { streak: number; best: number; score: number };
 
 export type GameOptions = {
-	movies?: Movie[];
+	puzzles: Puzzle[];
+	/** Every suggestable title; used to name the answer once a round ends. */
+	titles: Title[];
 	random?: () => number;
 	storage?: Pick<Storage, 'getItem' | 'setItem'> | null;
 };
@@ -26,13 +29,19 @@ function shuffle<T>(items: T[], random: () => number): T[] {
 	return copy;
 }
 
+/**
+ * The answer and the full hint list live in private fields, so they do not
+ * show up when inspecting the game object. See puzzle.ts for the limits.
+ */
 export class Game {
-	readonly movies: Movie[];
+	#puzzles: Puzzle[];
+	#titles: Title[];
 	#random: () => number;
 	#storage: GameOptions['storage'];
-	#queue: Movie[] = [];
+	#queue: Puzzle[] = [];
+	#current: Puzzle | undefined;
+	#hints = $state<string[]>([]);
 
-	current = $state<Movie>() as Movie;
 	guesses = $state<string[]>([]);
 	status = $state<Status>('playing');
 	lastPoints = $state(0);
@@ -41,14 +50,20 @@ export class Game {
 	score = $state(0);
 	streak = $state(0);
 	best = $state(0);
+	/** The film, set only once the round is over. */
+	solution = $state<Title>();
 
 	/** Number of descriptions currently visible (1..MAX_GUESSES). */
 	hintLevel = $derived(Math.min(this.guesses.length + 1, MAX_GUESSES));
-	visibleHints = $derived(this.current.descriptions.slice(0, this.hintLevel));
+	/** Hints earned so far; all of them once the round is over. */
+	visibleHints = $derived(
+		this.status === 'playing' ? this.#hints.slice(0, this.hintLevel) : this.#hints
+	);
 	guessesLeft = $derived(MAX_GUESSES - this.guesses.length);
 
-	constructor({ movies = allMovies, random = Math.random, storage }: GameOptions = {}) {
-		this.movies = movies;
+	constructor({ puzzles, titles, random = Math.random, storage }: GameOptions) {
+		this.#puzzles = puzzles;
+		this.#titles = titles;
 		this.#random = random;
 		this.#storage = storage === undefined ? safeLocalStorage() : storage;
 		this.#load();
@@ -60,16 +75,16 @@ export class Game {
 		if (this.status !== 'playing' || this.guesses.includes(id)) return;
 		this.guesses.push(id);
 
-		if (id === this.current.id) {
+		if (hashId(id) === this.#current?.h) {
 			this.lastPoints = POINTS[this.guesses.length - 1];
 			this.score += this.lastPoints;
 			this.streak += 1;
 			this.best = Math.max(this.best, this.streak);
-			this.status = 'won';
+			this.#end('won');
 		} else if (this.guesses.length >= MAX_GUESSES) {
 			this.lastPoints = 0;
 			this.streak = 0;
-			this.status = 'lost';
+			this.#end('lost');
 		}
 		this.#save();
 	}
@@ -79,24 +94,26 @@ export class Game {
 		if (this.status !== 'playing') return;
 		this.lastPoints = 0;
 		this.streak = 0;
-		this.status = 'lost';
+		this.#end('lost');
 		this.#save();
 	}
 
 	next() {
 		if (this.#queue.length === 0) {
-			const previous = this.current?.id;
-			this.#queue = shuffle(this.movies, this.#random);
+			const previous = this.#current?.h;
+			this.#queue = shuffle(this.#puzzles, this.#random);
 			// avoid same movie twice in a row across reshuffles
 			if (
 				previous &&
 				this.#queue.length > 1 &&
-				this.#queue[this.#queue.length - 1].id === previous
+				this.#queue[this.#queue.length - 1].h === previous
 			) {
-				this.#queue.unshift(this.#queue.pop() as Movie);
+				this.#queue.unshift(this.#queue.pop() as Puzzle);
 			}
 		}
-		this.current = this.#queue.pop() as Movie;
+		this.#current = this.#queue.pop() as Puzzle;
+		this.#hints = decodeHints(this.#current);
+		this.solution = undefined;
 		this.guesses = [];
 		this.status = 'playing';
 		this.lastPoints = 0;
@@ -116,6 +133,12 @@ export class Game {
 		if (this.streak > 1) lines.push(`🔥 Streak ${this.streak}`);
 		lines.push(url);
 		return lines.join('\n');
+	}
+
+	#end(status: Exclude<Status, 'playing'>) {
+		const h = this.#current?.h;
+		this.solution = this.#titles.find((t) => hashId(t.id) === h);
+		this.status = status;
 	}
 
 	#load() {

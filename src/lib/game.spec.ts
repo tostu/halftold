@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { Game, MAX_GUESSES, POINTS } from './game.svelte';
-import type { Movie } from '#lib/data/movies.js';
+import { encodePuzzle } from '#lib/puzzle.js';
+import type { Title } from '#lib/titles.js';
 
-const movies: Movie[] = ['a', 'b', 'c', 'd'].map((id) => ({
+const movies = ['a', 'b', 'c', 'd'].map((id) => ({
 	id,
 	title: `Title-${id}`,
 	year: 2000,
 	descriptions: [`${id}1`, `${id}2`, `${id}3`]
 }));
+const puzzles = movies.map((m) => encodePuzzle(m.id, m.descriptions));
+const titles: Title[] = movies.map(({ id, title, year }) => ({ id, title, year }));
+
+/** The answer is hidden from the game's API; the test recovers it from the first hint. */
+const current = (g: Game) => movies.find((m) => m.descriptions[0] === g.visibleHints[0])!;
 
 const memoryStorage = () => {
 	const data = new Map<string, string>();
@@ -17,10 +23,11 @@ const memoryStorage = () => {
 	};
 };
 
-const make = (storage = memoryStorage()) => new Game({ movies, random: () => 0.5, storage });
+const make = (storage = memoryStorage()) =>
+	new Game({ puzzles, titles, random: () => 0.5, storage });
 
 const wrongId = (g: Game, skip: string[] = []) =>
-	movies.find((m) => m.id !== g.current.id && !skip.includes(m.id))!.id;
+	movies.find((m) => m.id !== current(g).id && !skip.includes(m.id))!.id;
 
 describe('Game', () => {
 	it('starts with the first hint only', () => {
@@ -48,7 +55,7 @@ describe('Game', () => {
 				used.push(w);
 				g.guess(w);
 			}
-			g.guess(g.current.id);
+			g.guess(current(g).id);
 			expect(g.status).toBe('won');
 			expect(g.lastPoints).toBe(POINTS[wrong]);
 			expect(g.score).toBe(POINTS[wrong]);
@@ -57,7 +64,7 @@ describe('Game', () => {
 
 	it('loses after max wrong guesses and resets streak', () => {
 		const g = make();
-		g.guess(g.current.id);
+		g.guess(current(g).id);
 		expect(g.streak).toBe(1);
 		g.next();
 		const used: string[] = [];
@@ -77,17 +84,17 @@ describe('Game', () => {
 		g.guess(w);
 		g.guess(w);
 		expect(g.guesses).toHaveLength(1);
-		g.guess(g.current.id);
+		g.guess(current(g).id);
 		g.guess(w === 'a' ? 'b' : 'a');
 		expect(g.status).toBe('won');
 	});
 
 	it('does not repeat a movie until all were seen', () => {
 		const g = make();
-		const seen = new Set([g.current.id]);
+		const seen = new Set([current(g).id]);
 		for (let i = 1; i < movies.length; i++) {
 			g.next();
-			seen.add(g.current.id);
+			seen.add(current(g).id);
 		}
 		expect(seen.size).toBe(movies.length);
 	});
@@ -95,7 +102,7 @@ describe('Game', () => {
 	it('persists best streak and score', () => {
 		const storage = memoryStorage();
 		const g = make(storage);
-		g.guess(g.current.id);
+		g.guess(current(g).id);
 		const g2 = make(storage);
 		expect(g2.best).toBe(1);
 		expect(g2.score).toBe(100);
@@ -111,11 +118,11 @@ describe('Game', () => {
 	it('builds a spoiler-free share text', () => {
 		const g = make();
 		g.guess(wrongId(g));
-		g.guess(g.current.id);
+		g.guess(current(g).id);
 		const text = g.shareText('https://example.test');
 		expect(text).toContain('60 pts');
 		expect(text).toContain('▮▮▯');
-		expect(text).not.toContain(g.current.title);
+		expect(text).not.toContain(current(g).title);
 		expect(text.endsWith('https://example.test')).toBe(true);
 
 		g.next();
@@ -129,7 +136,7 @@ describe('Game', () => {
 		const g = make(storage);
 		expect(g.best).toBe(5);
 		expect(g.score).toBe(12);
-		g.guess(g.current.id);
+		g.guess(current(g).id);
 		expect(JSON.parse(storage.getItem('halftold:v1')!).score).toBe(112);
 	});
 
@@ -138,5 +145,18 @@ describe('Game', () => {
 		g.giveUp();
 		expect(g.status).toBe('lost');
 		expect(g.streak).toBe(0);
+	});
+
+	it('names the film only once the round is over', () => {
+		const g = make();
+		const answer = current(g);
+		expect(g.solution).toBeUndefined();
+		g.guess(wrongId(g));
+		expect(g.solution).toBeUndefined();
+		g.giveUp();
+		expect(g.solution).toEqual({ id: answer.id, title: answer.title, year: answer.year });
+		expect(g.visibleHints).toEqual(answer.descriptions);
+		g.next();
+		expect(g.solution).toBeUndefined();
 	});
 });

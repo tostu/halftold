@@ -1,7 +1,5 @@
+import { titleId, type Title } from '#lib/titles.js';
 import { movies } from './movies.js';
-
-/** Anything the guess box can suggest: a playable movie or a decoy. */
-export type Title = { id: string; title: string; year: number };
 
 /**
  * Well-known films that are never the answer. They pad the suggestions so the
@@ -427,33 +425,19 @@ const decoys: [title: string, year: number][] = [
 	['The Rescuers', 1977]
 ];
 
-const key = (t: { title: string; year: number }) => `${t.title.toLowerCase()}|${t.year}`;
-
-/** Lowercase, strip accents and everything but letters and digits. */
-export function normalize(text: string): string {
-	return text
-		.normalize('NFD')
-		.replace(/\p{Diacritic}/gu, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '');
-}
-
-function slug(title: string, year: number): string {
-	const base = title
-		.normalize('NFD')
-		.replace(/\p{Diacritic}/gu, '')
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-|-$/g, '');
-	return `decoy-${base}-${year}`;
-}
-
-const poolKeys = new Set(movies.map(key));
-
-/** Every suggestable title: the playable pool plus decoys, deduped. */
-export const titles: Title[] = [
-	...movies.map(({ id, title, year }) => ({ id, title, year })),
+const byId = new Map<string, Title>();
+for (const [title, year] of [
+	...movies.map((m): [string, number] => [m.title, m.year]),
 	...decoys
-		.filter(([title, year]) => !poolKeys.has(key({ title, year })))
-		.map(([title, year]) => ({ id: slug(title, year), title, year }))
-];
+]) {
+	const id = titleId(title, year);
+	if (!byId.has(id)) byId.set(id, { id, title, year });
+}
+
+/**
+ * Every suggestable title: the playable pool plus decoys, deduped. Sorted, so
+ * the order does not reveal where the pool ends and the decoys begin.
+ */
+export const titles: Title[] = [...byId.values()].sort(
+	(a, b) => a.title.localeCompare(b.title) || a.year - b.year
+);

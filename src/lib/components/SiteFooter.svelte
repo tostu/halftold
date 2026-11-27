@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { movies } from '#lib/data/movies.js';
 	import Logo from './Logo.svelte';
+
+	let { movieCount }: { movieCount: number } = $props();
 
 	const year = new Date().getFullYear();
 </script>
@@ -20,7 +21,7 @@
 		<div>
 			<h2 class="mb-3 font-display text-lg font-bold">The house</h2>
 			<ul class="space-y-2 opacity-80">
-				<li>{movies.length} films, three bad descriptions each</li>
+				<li>{movieCount} films, three bad descriptions each</li>
 				<li>100 · 60 · 30 points per round</li>
 				<li>Spoiler-free results to share</li>
 			</ul>

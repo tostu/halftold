@@ -1,18 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { movies } from '#lib/data/movies.js';
-
 	/** Self-playing demo: types a bad description, then reveals the film. */
-	const demo = ['the-lion-king', 'jaws', 'the-matrix']
-		.map((id) => movies.find((m) => m.id === id))
-		.filter((m) => m !== undefined);
+	let { demo }: { demo: { title: string; year: number; line: string }[] } = $props();
 
 	let index = $state(0);
 	let typed = $state(0);
 	let revealed = $state(false);
 
 	const movie = $derived(demo[index]);
-	const text = $derived(movie.descriptions[0]);
+	const text = $derived(movie.line);
 
 	onMount(() => {
 		let cancelled = false;
@@ -22,7 +18,7 @@
 		(async () => {
 			let i = 0;
 			while (!cancelled) {
-				const full = demo[i].descriptions[0];
+				const full = demo[i].line;
 				index = i;
 				revealed = false;
 				if (reduced) {

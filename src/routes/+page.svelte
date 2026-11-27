@@ -1,13 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { movies } from '#lib/data/movies.js';
 	import { POINTS } from '#lib/game.svelte.js';
 	import DemoScreen from '#lib/components/DemoScreen.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Stripes from '#lib/components/Stripes.svelte';
+	import type { PageProps } from './$types';
 
-	const sample = movies.find((m) => m.id === 'home-alone') ?? movies[0];
-	const example = movies.find((m) => m.id === 'jaws') ?? movies[0];
+	let { data }: PageProps = $props();
 	let revealed = $state(false);
 
 	const steps = [
@@ -22,10 +21,10 @@
 		}
 	];
 
-	const programme = [
+	const programme = $derived([
 		{
 			title: 'The endless feature',
-			text: `${movies.length} films in random order. Play as long as your streak survives.`,
+			text: `${data.movieCount} films in random order. Play as long as your streak survives.`,
 			status: 'now'
 		},
 		{
@@ -43,7 +42,7 @@
 			text: 'You explain a movie terribly. Your chat has to get it.',
 			status: 'soon'
 		}
-	] as const;
+	] as const);
 </script>
 
 <SiteHeader />
@@ -81,7 +80,7 @@
 		<div class="relative pt-16 sm:pt-20">
 			<Stripes class="absolute -top-2 right-6 w-48 sm:w-64" />
 			<div class="relative">
-				<DemoScreen />
+				<DemoScreen demo={data.demo} />
 			</div>
 		</div>
 	</section>
@@ -106,7 +105,7 @@
 					<h3 class="mt-6 font-display text-xl font-bold">{step.title}</h3>
 					<p class="mt-2 leading-relaxed opacity-75">{step.text}</p>
 					<p class="mt-6 rounded-2xl bg-paper p-4 font-mono leading-snug">
-						“{example.descriptions[i]}”
+						“{data.example.descriptions[i]}”
 					</p>
 				</li>
 			{/each}
@@ -171,7 +170,7 @@
 				<span class="font-mono opacity-60">Nº 000000</span>
 			</p>
 			<ol class="space-y-4 font-mono text-lg leading-snug">
-				{#each sample.descriptions as line, i (i)}
+				{#each data.sample.descriptions as line, i (i)}
 					<li class="flex gap-3">
 						<span class="opacity-40">{i + 1}.</span>
 						<span>{line}</span>
@@ -183,7 +182,7 @@
 			>
 				{#if revealed}
 					<p class="flex flex-wrap items-center gap-4">
-						<span class="font-display text-3xl font-black">{sample.title}</span>
+						<span class="font-display text-3xl font-black">{data.sample.title}</span>
 						<span class="stamp text-lg text-good">Admit one</span>
 					</p>
 				{:else}

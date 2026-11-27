@@ -1,20 +1,22 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Game, MAX_GUESSES, POINTS } from '#lib/game.svelte.js';
-	import { titles } from '#lib/data/titles.js';
 	import Guess from '#lib/components/Guess.svelte';
 	import Hints from '#lib/components/Hints.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	// Created client-side only: random pick + localStorage would mismatch SSR output.
 	let game = $state<Game>();
 	let shared = $state<'idle' | 'copied' | 'failed'>('idle');
 
 	onMount(() => {
-		game = new Game();
+		game = new Game({ puzzles: data.puzzles, titles: data.titles });
 	});
 
-	const titleOf = (id: string) => titles.find((t) => t.id === id)?.title ?? id;
+	const titleOf = (id: string) => data.titles.find((t) => t.id === id)?.title ?? id;
 
 	const stats = $derived([
 		{ label: 'Streak', value: game?.streak ?? 0, id: 'streak' },
@@ -98,15 +100,13 @@
 				</p>
 
 				{#if game}
-					<Hints
-						hints={game.status === 'playing' ? game.visibleHints : game.current.descriptions}
-					/>
+					<Hints hints={game.visibleHints} />
 
 					{#if game.guesses.length > 0}
 						<ul class="mt-8 flex flex-wrap gap-2" aria-label="Your guesses">
 							{#each game.guesses as id (id)}
 								<li
-									class="rounded-full px-3.5 py-1 text-sm {id === game.current.id
+									class="rounded-full px-3.5 py-1 text-sm {id === game.solution?.id
 										? 'bg-good text-white'
 										: 'bg-ticket-ink/8 line-through opacity-70'}"
 								>
@@ -119,7 +119,7 @@
 					<div class="mt-10">
 						{#if game.status === 'playing'}
 							<Guess
-								{titles}
+								titles={data.titles}
 								exclude={game.guesses}
 								onguess={(id) => game?.guess(id)}
 							/>
@@ -143,8 +143,8 @@
 									<div>
 										<p class="text-sm opacity-60">The film was</p>
 										<p class="font-display text-3xl leading-tight font-black sm:text-4xl">
-											{game.current.title}
-											<span class="text-xl font-normal opacity-60">({game.current.year})</span>
+											{game.solution?.title}
+											<span class="text-xl font-normal opacity-60">({game.solution?.year})</span>
 										</p>
 									</div>
 									{#if game.status === 'won'}

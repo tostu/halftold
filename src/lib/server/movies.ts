@@ -22,7 +22,7 @@ export const movies: Movie[] = [
 		title: 'Jaws',
 		year: 1975,
 		descriptions: [
-			'Man is concerned about swimming. Town does not listen.',
+			'Rare, endangered sea creature is hunted down by a small-town police chief.',
 			'Beach town has a fish problem. Mayor says the beaches stay open.',
 			"You're gonna need a bigger boat."
 		]
@@ -62,7 +62,7 @@ export const movies: Movie[] = [
 		title: 'Home Alone',
 		year: 1990,
 		descriptions: [
-			'Child is left at home. Burglars have a bad Christmas.',
+			'Eight-year-old injures two men with household items. Parents face no consequences.',
 			'Family forgets a kid when flying to Paris. Two thieves target his house.',
 			'Kevin McCallister. Paint cans. Aftershave scream.'
 		]
@@ -82,7 +82,7 @@ export const movies: Movie[] = [
 		title: 'Jurassic Park',
 		year: 1993,
 		descriptions: [
-			'Theme park opens without proper safety checks. Fence fails.',
+			'Grandpa shows the grandkids his new workplace. The IT guy picked a bad day to quit.',
 			'Billionaire clones extinct animals for an island attraction. Power goes out.',
 			'Life finds a way. Hold on to your butts. T. rex in the rain.'
 		]
@@ -92,7 +92,7 @@ export const movies: Movie[] = [
 		title: 'Star Wars',
 		year: 1977,
 		descriptions: [
-			'Farm boy buys two robots. Gets a haircut from an old man. Family problems follow.',
+			'Orphaned farm boy joins a militant group and blows up a government facility. Gets a medal.',
 			'Rebels steal plans for a moon-sized weapon. Empire is displeased.',
 			'Luke, Leia, Han. I am your father (in the sequel). May the Force be with you.'
 		]
@@ -112,7 +112,7 @@ export const movies: Movie[] = [
 		title: 'Toy Story',
 		year: 1995,
 		descriptions: [
-			'Two men argue about who is the favorite. One of them cannot fly. It is falling with style.',
+			'New hire thinks he works for a different company. Senior employee pushes him out a window.',
 			'A cowboy doll and a space ranger action figure get lost on the way to a moving truck.',
 			'Woody. Buzz Lightyear. You got a friend in me.'
 		]
@@ -122,7 +122,7 @@ export const movies: Movie[] = [
 		title: 'The Godfather',
 		year: 1972,
 		descriptions: [
-			'Family dinner goes badly. Someone wakes up with a horse.',
+			'Guests ask for favors at a wedding. Dad later dies in his tomato garden.',
 			'Youngest son tries to stay out of the family business. He does not succeed.',
 			'Vito Corleone. An offer you cannot refuse.'
 		]
@@ -132,7 +132,7 @@ export const movies: Movie[] = [
 		title: "Harry Potter and the Sorcerer's Stone",
 		year: 2001,
 		descriptions: [
-			'Boy lives under the stairs. Receives mail from an owl. Takes a train from a wall.',
+			'Boy is picked up from his relatives by a very large stranger. Wins a sports game by almost swallowing the ball.',
 			'Orphan finds out he is a wizard, goes to a boarding school with moving staircases.',
 			'Hogwarts. Hermione. Voldemort. Platform nine and three quarters.'
 		]
@@ -182,7 +182,7 @@ export const movies: Movie[] = [
 		title: 'Psycho',
 		year: 1960,
 		descriptions: [
-			'Woman stays at a hotel. Shower is the highlight.',
+			'Secretary steals from her boss and goes on a road trip. Leaves the trip early.',
 			'Thief hides at a roadside motel run by a man who lives with his mother.',
 			'Norman Bates. Screeching violins. Shower scene.'
 		]
@@ -202,7 +202,7 @@ export const movies: Movie[] = [
 		title: 'Fight Club',
 		year: 1999,
 		descriptions: [
-			'Man with insomnia joins a support group. Makes soap. Does not talk about it.',
+			'Man cannot sleep. Quits his job, moves in with a soap salesman. Neighbors complain.',
 			'Office worker and a soap salesman start an underground boxing league. Plot twist.',
 			'Tyler Durden. First rule: you do not talk about it.'
 		]
@@ -212,7 +212,7 @@ export const movies: Movie[] = [
 		title: 'Inception',
 		year: 2010,
 		descriptions: [
-			'Men sleep on a plane. Things get very complicated very quickly. A spinning top.',
+			'Businessmen nap on a long flight. An architecture student does a lot of unpaid overtime.',
 			'Thieves enter dreams within dreams to plant an idea in a businessman.',
 			'Cobb. BRAAAM. We need to go deeper.'
 		]
@@ -242,7 +242,7 @@ export const movies: Movie[] = [
 		title: 'Ghostbusters',
 		year: 1984,
 		descriptions: [
-			'Men with backpacks provide a pest control service. Do not cross the streams.',
+			'Fired professors start a cleaning business. Environmental inspector is not impressed.',
 			'Scientists lose their university jobs and start a ghost removal business in New York.',
 			'Who you gonna call. Slimer. Stay Puft Marshmallow Man.'
 		]
@@ -252,7 +252,7 @@ export const movies: Movie[] = [
 		title: 'The Wizard of Oz',
 		year: 1939,
 		descriptions: [
-			'Girl is hit on the head. Meets three colleagues. They all want things from their boss.',
+			'Girl lands somewhere strange, kills the first person she meets, then teams up with three strangers to kill again.',
 			'A tornado takes a girl and her dog to a colorful land. She follows a yellow path.',
 			'Dorothy. Toto. There is no place like home.'
 		]
@@ -262,7 +262,7 @@ export const movies: Movie[] = [
 		title: 'Up',
 		year: 2009,
 		descriptions: [
-			'Elderly man ties balloons to his house and goes on holiday. A child is stuck on the porch.',
+			'Widower refuses to sell his house, then leaves the country with somebody else’s child.',
 			'Old widower flies to South America with a Wilderness Explorer in a floating house.',
 			'Carl, Russell, and Dug the dog. Squirrel!'
 		]

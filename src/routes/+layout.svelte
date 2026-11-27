@@ -9,7 +9,7 @@
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -22,4 +22,4 @@
 <div class="flex min-h-dvh flex-col">
 	{@render children()}
 </div>
-<SiteFooter />
+<SiteFooter movieCount={data.movieCount} />

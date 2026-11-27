@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { normalize, type Title } from '#lib/data/titles.js';
+	import { normalize, type Title } from '#lib/titles.js';
 
 	type Props = {
 		/** Everything suggestable, answers and decoys alike. */
