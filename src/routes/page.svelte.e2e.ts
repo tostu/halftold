@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-test('wrong guess reveals a hint, then gives up and shows result', async ({ page }) => {
+test('landing links to the game', async ({ page }) => {
 	await page.goto('/');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('badly told');
+	await page.getByRole('link', { name: /Play tonight's feature/ }).click();
+	await expect(page).toHaveURL(/\/play$/);
+	await expect(page.getByRole('combobox')).toBeVisible();
+});
+
+test('wrong guess reveals a hint, then gives up and shows result', async ({ page }) => {
+	await page.goto('/play');
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
 	// "How it plays" also mentions descriptions; only look inside the ticket.

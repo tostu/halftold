@@ -3,25 +3,29 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-	--color-paper: #f6efe0;
-	--color-card: #fffaf0;
-	--color-ink: #1b1a17;
-	--color-accent: #ff4d2e;
-	--color-good: #1f8a4c;
+	--color-paper: #f4ecdd;
+	--color-card: #fbf6ec;
+	--color-ink: #1d1612;
+	--color-accent: #e2552b;
 	--color-gold: #e8b23a;
-	--color-velvet: #5b1a2a;
-	--font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-	--font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-	--font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+	--color-good: #2f8f5b;
+	--color-cocoa: #6b3a22;
+	/* The ticket is printed card stock: it stays cream in both themes. */
+	--color-ticket: #fffaf1;
+	--color-ticket-ink: #1d1612;
+	--font-display: 'Fraunces', 'Cooper Black', Georgia, serif;
+	--font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
 }
 
-/* Dark theme: the cinema auditorium. Velvet surfaces, paper text. */
+/* Dark theme: the auditorium. Brown-black room, the ticket is the only light object. */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-paper: #2a0d14;
-		--color-card: #5b1a2a;
-		--color-ink: #f6efe0;
-		--color-good: #3fbf74;
+		--color-paper: #1d1612;
+		--color-card: #2a201a;
+		--color-ink: #f4ecdd;
+		--color-good: #4fbf80;
+		--color-ticket: #f6ead2;
 	}
 }
 
@@ -30,74 +34,64 @@ html {
 	color: var(--color-ink);
 	font-family: var(--font-sans);
 	color-scheme: light dark;
+	-webkit-font-smoothing: antialiased;
 }
 
 body {
 	min-height: 100dvh;
-	/* Projector beam from above: warm light on the stage, darker at the edges. */
-	background:
+}
+
+/* Fraunces with the SOFT axis maxed: rounded terminals, 70s marquee warmth. */
+.font-display {
+	font-variation-settings:
+		'SOFT' 100,
+		'WONK' 0;
+}
+
+/* Ticket outline: rounded corners plus two round notches where the stub tears off. */
+.ticket {
+	--notch: 14px;
+	background: var(--color-ticket);
+	color: var(--color-ticket-ink);
+	border-radius: 22px;
+	mask:
+		radial-gradient(circle var(--notch) at var(--cut-x) var(--cut-y-a), #0000 98%, #000),
 		radial-gradient(
-			ellipse 70% 55% at 50% -5%,
-			color-mix(in oklab, var(--color-gold) 14%, transparent),
-			transparent 70%
-		),
-		radial-gradient(
-			ellipse 120% 90% at 50% 40%,
-			transparent 55%,
-			color-mix(in oklab, black 22%, transparent)
-		),
-		var(--color-paper);
-	background-attachment: fixed;
+			circle var(--notch) at var(--cut-x-b, var(--cut-x)) var(--cut-y-b),
+			#0000 98%,
+			#000
+		);
+	mask-composite: intersect;
+}
+/* Mobile: stub below the main part, notches left and right. */
+.ticket {
+	--cut-x: 0;
+	--cut-x-b: 100%;
+	--cut-y-a: var(--cut-y);
+	--cut-y-b: var(--cut-y);
+}
+@media (min-width: 640px) {
+	/* Desktop: stub on the right, notches top and bottom. */
+	.ticket {
+		--cut-x: var(--cut-at);
+		--cut-x-b: var(--cut-at);
+		--cut-y-a: 0;
+		--cut-y-b: 100%;
+	}
 }
 
-/* Row of marquee bulbs framing the header and footer like a cinema facade. */
-.bulb-strip {
-	height: 12px;
-	background: radial-gradient(
-			circle,
-			var(--color-gold) 0 2.5px,
-			color-mix(in oklab, var(--color-gold) 35%, transparent) 3px,
-			transparent 4.5px
-		)
-		center / 20px 12px repeat-x;
-}
-
-/* Punched notches where the stub tears off the ticket. */
-.perforation {
-	position: relative;
-	border-top: 2px dashed var(--color-ink);
-}
-.perforation::before,
-.perforation::after {
-	content: '';
-	position: absolute;
-	top: -14px;
-	width: 26px;
-	height: 26px;
-	border: 2px solid var(--color-ink);
-	border-radius: 9999px;
-	background: var(--color-paper);
-}
-.perforation::before {
-	left: -15px;
-	clip-path: inset(0 0 0 50%);
-}
-.perforation::after {
-	right: -15px;
-	clip-path: inset(0 50% 0 0);
-}
-
-/* Rubber stamp on the stub. */
+/* Rubber stamp: rounded double border, punched in. */
 .stamp {
 	display: inline-block;
-	border: 3px double currentColor;
-	padding: 0.15rem 0.6rem;
+	border: 4px double currentColor;
+	border-radius: 9999px;
+	padding: 0.25rem 1rem;
 	font-family: var(--font-display);
+	font-variation-settings: 'SOFT' 100;
 	font-weight: 900;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	letter-spacing: 0.04em;
 	rotate: -8deg;
-	animation: stamp-in 260ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+	animation: stamp-in 280ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 @keyframes stamp-in {
 	from {
@@ -106,13 +100,28 @@ body {
 	}
 }
 
-/* Marquee bulbs: the lit half of the logo. */
+/* A stub segment ripped off after a wrong guess. */
+.torn {
+	animation: tear 520ms cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes tear {
+	0% {
+		transform: none;
+		opacity: 1;
+	}
+	25% {
+		transform: rotate(-4deg);
+	}
+	100% {
+		transform: translate(30px, 60px) rotate(18deg);
+		opacity: 0;
+	}
+}
+
+/* Marquee bulbs: the lit logo. */
 .marquee-lit {
 	color: var(--color-gold);
-	text-shadow:
-		0 0 6px color-mix(in oklab, var(--color-gold) 70%, transparent),
-		0 0 18px color-mix(in oklab, var(--color-gold) 45%, transparent);
-	/* Stroke under the fill hides the overlapping contours of the variable font. */
+	text-shadow: 0 0 14px color-mix(in oklab, var(--color-gold) 45%, transparent);
 	-webkit-text-stroke: 2px var(--color-ink);
 	paint-order: stroke fill;
 }
@@ -169,14 +178,32 @@ body {
 	}
 }
 
+/* Blinking caret for typed text. */
+.caret::after {
+	content: '';
+	display: inline-block;
+	width: 0.55em;
+	height: 1.05em;
+	margin-left: 2px;
+	vertical-align: -0.15em;
+	background: currentColor;
+	animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	* {
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 	}
-	/* An infinite loop at 0.01ms would strobe; switch the bulbs off-flicker entirely. */
+	/* An infinite loop at 0.01ms would strobe; switch the loops off entirely. */
 	.bulb,
-	.bulb-dying {
+	.bulb-dying,
+	.caret::after {
 		animation: none !important;
 	}
 }

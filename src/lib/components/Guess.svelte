@@ -57,9 +57,7 @@
 </script>
 
 <div class="relative">
-	<label for="guess-input" class="mb-2 block text-sm font-bold tracking-wide uppercase">
-		Which movie is this?
-	</label>
+	<label for="guess-input" class="mb-2 block text-sm font-medium"> Which movie is this? </label>
 	<input
 		id="guess-input"
 		bind:this={input}
@@ -81,14 +79,14 @@
 		autocapitalize="off"
 		spellcheck="false"
 		placeholder="Start typing a title…"
-		class="w-full rounded-none border-2 border-ink bg-paper px-4 py-3 text-lg shadow-[4px_4px_0_0_var(--color-ink)] outline-none placeholder:text-ink/40 focus:shadow-[6px_6px_0_0_var(--color-accent)] disabled:opacity-50"
+		class="w-full rounded-2xl border-2 border-ticket-ink/15 bg-white/70 px-5 py-3.5 text-lg text-ticket-ink outline-none placeholder:text-ticket-ink/40 focus:border-accent focus:ring-4 focus:ring-accent/20 disabled:opacity-50"
 	/>
 
 	{#if open && options.length > 0}
 		<ul
 			id={listId}
 			role="listbox"
-			class="absolute z-10 mt-2 w-full border-2 border-ink bg-paper shadow-[4px_4px_0_0_var(--color-ink)]"
+			class="absolute z-10 mt-2 w-full overflow-hidden rounded-2xl bg-white p-1.5 text-ticket-ink shadow-xl ring-1 shadow-ticket-ink/15 ring-ticket-ink/10"
 		>
 			{#each options as movie, i (movie.id)}
 				<!-- mousedown fires before input blur, so the click is not lost -->
@@ -101,8 +99,9 @@
 						choose(movie);
 					}}
 					onmouseenter={() => (active = i)}
-					class="flex cursor-pointer items-baseline justify-between gap-4 px-4 py-2 {i === active
-						? 'bg-ink text-paper'
+					class="flex cursor-pointer items-baseline justify-between gap-4 rounded-xl px-4 py-2.5 {i ===
+					active
+						? 'bg-accent text-white'
 						: ''}"
 				>
 					<span class="truncate">{movie.title}</span>

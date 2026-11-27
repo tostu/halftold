@@ -120,8 +120,7 @@ export class Game {
 
 	#load() {
 		try {
-			const raw =
-				this.#storage?.getItem(STORAGE_KEY) ?? this.#storage?.getItem(LEGACY_STORAGE_KEY);
+			const raw = this.#storage?.getItem(STORAGE_KEY) ?? this.#storage?.getItem(LEGACY_STORAGE_KEY);
 			if (!raw) return;
 			const data = JSON.parse(raw) as Partial<Stored>;
 			this.streak = Number(data.streak) || 0;

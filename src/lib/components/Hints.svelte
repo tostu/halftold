@@ -19,26 +19,20 @@
 	}
 </script>
 
-<ol class="space-y-5">
+<ol class="space-y-6">
 	{#each hints as hint, i (i)}
-		<li class="grid grid-cols-[auto_1fr] gap-x-4">
-			<span
-				class="mt-1 flex size-7 items-center justify-center rounded-full border-2 border-ink font-display text-sm font-extrabold {i ===
-				hints.length - 1
-					? 'bg-ink text-paper'
-					: 'opacity-50'}"
-				aria-hidden="true"
-			>
-				{i + 1}
-			</span>
-			<div>
-				<p class="text-xs font-bold tracking-widest uppercase opacity-60">Description {i + 1}</p>
-				<p
-					in:typewriter
-					class="mt-1 font-mono text-lg leading-relaxed sm:text-xl {i === hints.length - 1
-						? ''
-						: 'opacity-60'}">{hint}</p>
-			</div>
+		{@const latest = i === hints.length - 1}
+		<li class={latest ? '' : 'opacity-45'}>
+			<p class="flex items-center gap-2 text-sm font-medium">
+				<span
+					class="flex size-6 items-center justify-center rounded-full text-xs font-bold {latest
+						? 'bg-accent text-white'
+						: 'border border-current'}"
+					aria-hidden="true">{i + 1}</span
+				>
+				Description {i + 1}
+			</p>
+			<p in:typewriter class="mt-2 font-mono text-xl leading-snug sm:text-2xl">{hint}</p>
 		</li>
 	{/each}
 </ol>
