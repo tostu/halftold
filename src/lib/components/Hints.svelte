@@ -1,19 +1,24 @@
 <script lang="ts">
 	import type { TransitionConfig } from 'svelte/transition';
+	import { motionOK } from '#lib/fx.js';
+	import { sfx } from '#lib/sfx.svelte.js';
 
 	let { hints }: { hints: string[] } = $props();
 
-	/** Types the text in character by character, like a typewriter. */
+	/** Types the text in character by character, like a typewriter, keys clacking and all. */
 	function typewriter(node: HTMLElement, { speed = 1 }: { speed?: number } = {}): TransitionConfig {
 		const text = (node.textContent ?? '').trim();
-		const reduced =
-			typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const duration = reduced ? 0 : text.length / (speed * 0.045);
+		const duration = motionOK() ? text.length / (speed * 0.045) : 0;
+		let shown = 0;
 
 		return {
 			duration,
 			tick: (t) => {
-				node.textContent = text.slice(0, Math.trunc(text.length * t));
+				const n = Math.trunc(text.length * t);
+				if (n > shown && text[n - 1] !== ' ') sfx.key();
+				if (t === 1 && shown < text.length) sfx.bell();
+				shown = n;
+				node.textContent = text.slice(0, n);
 			}
 		};
 	}
