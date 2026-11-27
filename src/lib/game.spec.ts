@@ -140,6 +140,51 @@ describe('Game', () => {
 		expect(JSON.parse(storage.getItem('halftold:v1')!).score).toBe(112);
 	});
 
+	it('resumes the same round after a reload instead of dealing a new one', () => {
+		const storage = memoryStorage();
+		const g = make(storage);
+		const answer = current(g);
+		const w = wrongId(g);
+		g.guess(w);
+		// Different random so a fresh deal would likely pick another movie.
+		const g2 = new Game({ puzzles, titles, random: () => 0, storage });
+		expect(current(g2)).toBe(answer);
+		expect(g2.guesses).toEqual([w]);
+		expect(g2.visibleHints).toHaveLength(2);
+		expect(g2.round).toBe(1);
+	});
+
+	it('resumes a finished round showing the result', () => {
+		const storage = memoryStorage();
+		const g = make(storage);
+		g.guess(current(g).id);
+		const g2 = make(storage);
+		expect(g2.status).toBe('won');
+		expect(g2.lastPoints).toBe(100);
+		expect(g2.solution?.id).toBe(current(g).id);
+		expect(g2.streak).toBe(1);
+		g2.next();
+		expect(g2.round).toBe(2);
+		expect(g2.status).toBe('playing');
+	});
+
+	it('deals a new round if the saved movie left the pool', () => {
+		const storage = memoryStorage();
+		storage.setItem(
+			'halftold:v1',
+			JSON.stringify({
+				streak: 3,
+				best: 3,
+				score: 300,
+				round: { h: 'gone', guesses: [], status: 'playing', lastPoints: 0, n: 7 }
+			})
+		);
+		const g = make(storage);
+		expect(g.status).toBe('playing');
+		expect(g.streak).toBe(3);
+		expect(g.round).toBe(1);
+	});
+
 	it('give up counts as loss', () => {
 		const g = make();
 		g.giveUp();

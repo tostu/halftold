@@ -10,7 +10,9 @@ const LEGACY_STORAGE_KEY = 'weirdmovieguess:v1';
 
 type Status = 'playing' | 'won' | 'lost';
 
-type Stored = { streak: number; best: number; score: number };
+/** The round on screen, so a reload resumes it instead of dealing a fresh one. */
+type StoredRound = { h: string; guesses: string[]; status: Status; lastPoints: number; n: number };
+type Stored = { streak: number; best: number; score: number; round?: StoredRound };
 
 export type GameOptions = {
 	puzzles: Puzzle[];
@@ -66,8 +68,7 @@ export class Game {
 		this.#titles = titles;
 		this.#random = random;
 		this.#storage = storage === undefined ? safeLocalStorage() : storage;
-		this.#load();
-		this.next();
+		if (!this.#load()) this.next();
 	}
 
 	/** Submit a guess by movie id. Ignored unless playing and not a repeat. */
@@ -118,6 +119,7 @@ export class Game {
 		this.status = 'playing';
 		this.lastPoints = 0;
 		this.round += 1;
+		this.#save();
 	}
 
 	/** Spoiler-free result of the finished round, for pasting into chat. */
@@ -141,22 +143,52 @@ export class Game {
 		this.status = status;
 	}
 
-	#load() {
+	/** Restores stats and, if possible, the round in progress. Returns whether a round was restored. */
+	#load(): boolean {
 		try {
 			const raw = this.#storage?.getItem(STORAGE_KEY) ?? this.#storage?.getItem(LEGACY_STORAGE_KEY);
-			if (!raw) return;
+			if (!raw) return false;
 			const data = JSON.parse(raw) as Partial<Stored>;
 			this.streak = Number(data.streak) || 0;
 			this.best = Number(data.best) || 0;
 			this.score = Number(data.score) || 0;
+			return this.#restoreRound(data.round);
 		} catch {
 			/* ignore corrupt or unavailable storage */
+			return false;
 		}
+	}
+
+	#restoreRound(saved: StoredRound | undefined): boolean {
+		if (!saved) return false;
+		const puzzle = this.#puzzles.find((p) => p.h === saved.h);
+		if (!puzzle || !Array.isArray(saved.guesses)) return false;
+		const guesses = saved.guesses.filter((g) => typeof g === 'string').slice(0, MAX_GUESSES);
+		this.#current = puzzle;
+		this.#hints = decodeHints(puzzle);
+		this.guesses = guesses;
+		this.lastPoints = Number(saved.lastPoints) || 0;
+		this.round = Math.max(1, Number(saved.n) || 1);
+		this.status = 'playing';
+		this.solution = undefined;
+		if (saved.status === 'won' || saved.status === 'lost') this.#end(saved.status);
+		return true;
 	}
 
 	#save() {
 		try {
-			const data: Stored = { streak: this.streak, best: this.best, score: this.score };
+			const data: Stored = {
+				streak: this.streak,
+				best: this.best,
+				score: this.score,
+				round: this.#current && {
+					h: this.#current.h,
+					guesses: [...this.guesses],
+					status: this.status,
+					lastPoints: this.lastPoints,
+					n: this.round
+				}
+			};
 			this.#storage?.setItem(STORAGE_KEY, JSON.stringify(data));
 		} catch {
 			/* ignore */
