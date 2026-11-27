@@ -35,10 +35,23 @@ html {
 	font-family: var(--font-sans);
 	color-scheme: light dark;
 	-webkit-font-smoothing: antialiased;
+	/* Short and long pages keep the same width whether or not they scroll. */
+	scrollbar-gutter: stable;
 }
 
 body {
 	min-height: 100dvh;
+}
+
+/* One column width for every page: header, content and footer share the same edges. */
+.shell {
+	width: min(64rem, 100% - 2rem);
+	margin-inline: auto;
+}
+@media (min-width: 640px) {
+	.shell {
+		width: min(64rem, 100% - 3rem);
+	}
 }
 
 /* Fraunces with the SOFT axis maxed: rounded terminals, 70s marquee warmth. */
@@ -118,15 +131,7 @@ body {
 	}
 }
 
-/* Marquee bulbs: the lit logo. */
-.marquee-lit {
-	color: var(--color-gold);
-	text-shadow: 0 0 14px color-mix(in oklab, var(--color-gold) 45%, transparent);
-	-webkit-text-stroke: 2px var(--color-ink);
-	paint-order: stroke fill;
-}
-
-/* Each letter is a bulb: they power on one by one, two in "TOLD" are worn out. */
+/* Logo letters are bulbs: "told" powers on one by one, two of them are worn out. */
 .bulb {
 	display: inline-block;
 	animation: bulb-on 900ms var(--bulb-delay, 0ms) both;

@@ -3,7 +3,7 @@
 	import { movies } from '#lib/data/movies.js';
 	import { POINTS } from '#lib/game.svelte.js';
 	import DemoScreen from '#lib/components/DemoScreen.svelte';
-	import Logo from '#lib/components/Logo.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import Stripes from '#lib/components/Stripes.svelte';
 
 	const sample = movies.find((m) => m.id === 'home-alone') ?? movies[0];
@@ -44,34 +44,11 @@
 			status: 'soon'
 		}
 	] as const;
-
-	const nav = [
-		{ href: '#how', label: 'How it plays' },
-		{ href: '#programme', label: 'Programme' },
-		{ href: '#sample', label: 'Try one' }
-	];
 </script>
 
-<header class="px-4 pt-4 sm:px-6">
-	<div
-		class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-card py-2 pr-2 pl-5 shadow-sm ring-1 ring-ink/5"
-	>
-		<a href={resolve('/')} class="text-2xl" aria-label="Halftold home"><Logo /></a>
-		<nav aria-label="Main" class="hidden items-center gap-1 md:flex">
-			{#each nav as link (link.href)}
-				<a class="rounded-full px-4 py-2 text-sm hover:bg-paper" href={link.href}>{link.label}</a>
-			{/each}
-		</nav>
-		<a
-			href={resolve('/play')}
-			class="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:brightness-110"
-		>
-			Play now
-		</a>
-	</div>
-</header>
+<SiteHeader />
 
-<main class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+<main class="shell">
 	<!-- Hero -->
 	<section class="grid items-center gap-14 pt-16 pb-8 sm:pt-24 lg:grid-cols-[1.05fr_1fr]">
 		<div>
@@ -81,7 +58,7 @@
 				<span class="size-2 rounded-full bg-accent"></span>
 				A movie guessing game
 			</p>
-			<h1 class="font-display text-6xl leading-[0.92] font-black sm:text-7xl lg:text-[6.5rem]">
+			<h1 class="font-display text-6xl leading-[0.92] font-black sm:text-7xl lg:text-[5.75rem]">
 				Movies,<br />badly <span class="text-accent">told.</span>
 			</h1>
 			<p class="mt-7 max-w-md text-lg leading-relaxed opacity-75">

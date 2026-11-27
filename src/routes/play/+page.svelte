@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
 	import { Game, MAX_GUESSES, POINTS } from '#lib/game.svelte.js';
 	import { movies } from '#lib/data/movies.js';
 	import Guess from '#lib/components/Guess.svelte';
 	import Hints from '#lib/components/Hints.svelte';
-	import Logo from '#lib/components/Logo.svelte';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 
 	// Created client-side only: random pick + localStorage would mismatch SSR output.
 	let game = $state<Game>();
@@ -59,14 +58,11 @@
 	<title>Play – Halftold</title>
 </svelte:head>
 
-<header class="px-4 pt-4 sm:px-6">
-	<div
-		class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-3xl bg-card py-2 pr-2 pl-5 shadow-sm ring-1 ring-ink/5 sm:rounded-full"
-	>
-		<a href={resolve('/')} class="text-2xl" aria-label="Halftold home"><Logo /></a>
+<SiteHeader>
+	{#snippet end()}
 		<dl class="flex gap-1.5" aria-label="Your stats">
 			{#each stats as stat (stat.id)}
-				<div class="flex items-baseline gap-1.5 rounded-full bg-paper px-3.5 py-1.5 text-sm">
+				<div class="flex items-baseline gap-1.5 rounded-full bg-paper px-3.5 py-2 text-sm">
 					<dt class="opacity-60">{stat.label}</dt>
 					<dd class="font-bold tabular-nums" data-testid={game ? stat.id : undefined}>
 						{game ? stat.value : '–'}
@@ -74,10 +70,10 @@
 				</div>
 			{/each}
 		</dl>
-	</div>
-</header>
+	{/snippet}
+</SiteHeader>
 
-<main class="mx-auto w-full max-w-4xl px-4 pt-12 sm:px-6 sm:pt-16">
+<main class="shell pt-16 sm:pt-24">
 	<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
 		<h1 class="font-display text-4xl font-black sm:text-5xl">Tonight's feature</h1>
 		<p class="text-sm opacity-60">Guess sooner, score more: {POINTS.join(' · ')}</p>

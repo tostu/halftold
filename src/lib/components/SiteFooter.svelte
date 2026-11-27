@@ -6,10 +6,9 @@
 	const year = new Date().getFullYear();
 </script>
 
-<footer class="mt-auto px-4 pt-20 pb-6 sm:px-6">
+<footer class="mt-auto pt-20 pb-6">
 	<div
-		class="mx-auto grid max-w-6xl gap-10 rounded-[28px] bg-ticket-ink px-6 py-10 text-ticket sm:grid-cols-[1.5fr_1fr_1fr] sm:px-10 dark:bg-card"
-		style:--color-ink="#1d1612"
+		class="shell grid gap-10 rounded-[28px] bg-ticket-ink px-6 py-10 text-ticket sm:grid-cols-[1.5fr_1fr_1fr] sm:px-10 dark:bg-card"
 	>
 		<div>
 			<p class="text-3xl"><Logo /></p>
