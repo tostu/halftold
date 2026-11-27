@@ -12,7 +12,7 @@ export const movies: Movie[] = [
 		title: 'Titanic',
 		year: 1997,
 		descriptions: [
-			'Old woman tells a story about jewelry. Everyone knows how it ends.',
+			'Teenager leaves her fiancé for a man she met three days ago. Refuses to share furniture.',
 			'Rich girl meets poor boy on a ship. Boat meets ice. Door is big enough for two. Allegedly.',
 			'Jack and Rose. Draw me like one of your French girls. King of the world.'
 		]
@@ -32,7 +32,7 @@ export const movies: Movie[] = [
 		title: 'The Lion King',
 		year: 1994,
 		descriptions: [
-			'Family dispute over real estate. Uncle is not nice. Dad falls from a cliff.',
+			'Prince skips his father’s funeral to live with two slackers on an all-insect diet.',
 			'Young cat runs away after a family tragedy, befriends a pig and a meerkat.',
 			'Simba. Hakuna Matata. Circle of life.'
 		]
@@ -42,7 +42,7 @@ export const movies: Movie[] = [
 		title: 'Finding Nemo',
 		year: 2003,
 		descriptions: [
-			'Anxious parent loses child. Meets forgetful stranger. Ends up in Sydney.',
+			'Single dad crosses an ocean to pick up his son from a dentist’s office.',
 			'Clownfish crosses the ocean with a blue fish who has short-term memory loss.',
 			'Just keep swimming. Dentist office aquarium.'
 		]
@@ -52,7 +52,7 @@ export const movies: Movie[] = [
 		title: 'The Matrix',
 		year: 1999,
 		descriptions: [
-			'Office worker takes a pill. Learns his life is a lie. Wears sunglasses indoors.',
+			'Office worker accepts pills from a stranger in a long coat. Wakes up and learns kung fu.',
 			'Hacker named Neo is told the world is a simulation. Choose red or blue.',
 			'Morpheus. Bullet time. There is no spoon.'
 		]
@@ -72,7 +72,7 @@ export const movies: Movie[] = [
 		title: 'Forrest Gump',
 		year: 1994,
 		descriptions: [
-			'Man sits on a bench and talks about shoes. Strangers are patient.',
+			'Man tells his whole life story to strangers at a bus stop. Most of them leave.',
 			'Slow-witted man accidentally takes part in every major event of American history.',
 			'Life is like a box of chocolates. Run, Forrest, run.'
 		]
@@ -102,7 +102,7 @@ export const movies: Movie[] = [
 		title: 'Shrek',
 		year: 2001,
 		descriptions: [
-			'Man wants his house back. Gets a roommate who talks too much.',
+			'Homeowner rescues a woman from a tower just to get some squatters off his land.',
 			'Grumpy swamp dweller rescues a princess for a short lord. Donkey tags along.',
 			'Ogres are like onions. Somebody once told me.'
 		]
@@ -142,7 +142,7 @@ export const movies: Movie[] = [
 		title: 'The Lord of the Rings: The Fellowship of the Ring',
 		year: 2001,
 		descriptions: [
-			'Short man walks a very long way to throw away jewelry. A tall man tries to help.',
+			'Strangers start a very long walk to return a piece of jewelry. They do not finish.',
 			'A group of nine sets out to destroy a ring in a volcano. A wizard falls off a bridge.',
 			'Frodo, Gandalf, Aragorn. One does not simply walk into Mordor.'
 		]
@@ -152,7 +152,7 @@ export const movies: Movie[] = [
 		title: 'Back to the Future',
 		year: 1985,
 		descriptions: [
-			'Teenager borrows a vehicle from an older friend. Meets his mom. Awkward.',
+			'Teenager spends a week trying very hard not to date his mother.',
 			'A teen travels to 1955 in a time machine and accidentally interferes with his parents meeting.',
 			'DeLorean. 88 miles per hour. Great Scott.'
 		]
@@ -162,7 +162,7 @@ export const movies: Movie[] = [
 		title: 'Frozen',
 		year: 2013,
 		descriptions: [
-			'Sisters have a disagreement about doors. Weather suffers.',
+			'Woman gets engaged to a man she met that afternoon. Her sister has a very bad reaction.',
 			'A queen with ice powers flees her kingdom. Her sister and a snowman follow.',
 			'Let it go. Do you want to build a snowman. Elsa and Anna.'
 		]
@@ -172,7 +172,7 @@ export const movies: Movie[] = [
 		title: 'The Lion, the Witch and the Wardrobe',
 		year: 2005,
 		descriptions: [
-			'Children play hide and seek. Furniture is the problem.',
+			'Four evacuated kids climb into a stranger’s furniture. One of them sells out his family for candy.',
 			'Four siblings find a snowy world through a closet. An animal gives its life.',
 			'Narnia. Aslan. Always winter, never Christmas.'
 		]
@@ -192,7 +192,7 @@ export const movies: Movie[] = [
 		title: 'The Silence of the Lambs',
 		year: 1991,
 		descriptions: [
-			'Young agent has dinner with a doctor. He mentions liver.',
+			'Trainee asks an older man for career advice. He is very interested in her childhood.',
 			'FBI trainee gets help from an imprisoned psychiatrist to catch another killer.',
 			'Hannibal Lecter. Clarice Starling. Fava beans and a nice Chianti.'
 		]
@@ -222,7 +222,7 @@ export const movies: Movie[] = [
 		title: 'The Dark Knight',
 		year: 2008,
 		descriptions: [
-			'Man in costume deals with a man in worse makeup. A hospital does not go well.',
+			'Billionaire with a night hobby loses his ex to a man who keeps telling different stories about his scars.',
 			'Gotham vigilante faces a chaotic criminal who wants to watch the city burn.',
 			'Batman versus Joker. Why so serious.'
 		]
@@ -232,7 +232,7 @@ export const movies: Movie[] = [
 		title: 'E.T. the Extra-Terrestrial',
 		year: 1982,
 		descriptions: [
-			'Boy befriends a visitor. Visitor wants to call home but only has a Speak and Spell.',
+			'Kids hide an undocumented visitor from the government. Mom never notices.',
 			'Alien stranded on Earth hides in a boy’s closet among stuffed animals.',
 			'E.T. phone home. Bicycles flying across the moon.'
 		]
@@ -272,7 +272,7 @@ export const movies: Movie[] = [
 		title: 'Gladiator',
 		year: 2000,
 		descriptions: [
-			'Man in skirt is unhappy about the management. Wheat is involved.',
+			'Middle manager is passed over for promotion, loses everything, becomes a professional athlete.',
 			'Roman general becomes a slave and fights in the arena to avenge his family.',
 			'Are you not entertained. Maximus. Strength and honor.'
 		]
@@ -282,7 +282,7 @@ export const movies: Movie[] = [
 		title: 'Pulp Fiction',
 		year: 1994,
 		descriptions: [
-			'Two men discuss hamburgers. Later, a briefcase glows.',
+			'Two coworkers argue about foot massages, then have a very bad day with their car upholstery.',
 			'Hitmen, a boxer, and a mob boss wife in intertwined stories. Royale with cheese.',
 			'Vincent Vega and Jules. Tarantino. Dance contest at Jack Rabbit Slim’s.'
 		]
@@ -292,7 +292,7 @@ export const movies: Movie[] = [
 		title: 'The Truman Show',
 		year: 1998,
 		descriptions: [
-			'Man lives in a nice town. His neighbors are very friendly. Suspiciously friendly.',
+			'Man wants to travel to Fiji. Everybody he knows keeps changing the subject.',
 			'Insurance salesman realizes his whole life is a TV show broadcast to the world.',
 			'Good morning, and in case I don’t see ya: good afternoon, good evening, and good night.'
 		]
@@ -302,7 +302,7 @@ export const movies: Movie[] = [
 		title: 'Coco',
 		year: 2017,
 		descriptions: [
-			'Boy plays guitar. Family disapproves. Skeletons are friendly.',
+			'Boy steals a guitar from a dead man and gets grounded by his whole family, including the dead ones.',
 			'A Mexican boy ends up in the Land of the Dead on Day of the Dead.',
 			'Remember me. Miguel. Marigold bridge.'
 		]
