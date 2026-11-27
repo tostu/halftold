@@ -61,11 +61,20 @@ body {
 		'WONK' 0;
 }
 
-/* Ticket outline: rounded corners plus two round notches where the stub tears off. */
+/* Ticket outline: rounded corners plus two round notches where the stub tears off.
+   The shape lives on a background layer so popups inside (guess suggestions) are not clipped. */
 .ticket {
 	--notch: 14px;
-	background: var(--color-ticket);
+	position: relative;
+	isolation: isolate;
 	color: var(--color-ticket-ink);
+}
+.ticket::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--color-ticket);
 	border-radius: 22px;
 	mask:
 		radial-gradient(circle var(--notch) at var(--cut-x) var(--cut-y-a), #0000 98%, #000),
