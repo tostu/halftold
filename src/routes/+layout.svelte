@@ -19,7 +19,8 @@
 	/>
 </svelte:head>
 
+<!-- Content fills at least one screen, so the footer always sits below the fold. -->
 <div class="flex min-h-dvh flex-col">
 	{@render children()}
-	<SiteFooter />
 </div>
+<SiteFooter />
