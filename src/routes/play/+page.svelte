@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Game, MAX_GUESSES, POINTS } from '#lib/game.svelte.js';
-	import { movies } from '#lib/data/movies.js';
+	import { titles } from '#lib/data/titles.js';
 	import Guess from '#lib/components/Guess.svelte';
 	import Hints from '#lib/components/Hints.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -14,7 +14,7 @@
 		game = new Game();
 	});
 
-	const titleOf = (id: string) => movies.find((m) => m.id === id)?.title ?? id;
+	const titleOf = (id: string) => titles.find((t) => t.id === id)?.title ?? id;
 
 	const stats = $derived([
 		{ label: 'Streak', value: game?.streak ?? 0, id: 'streak' },
@@ -119,7 +119,7 @@
 					<div class="mt-10">
 						{#if game.status === 'playing'}
 							<Guess
-								movies={game.movies}
+								{titles}
 								exclude={game.guesses}
 								onguess={(id) => game?.guess(id)}
 							/>

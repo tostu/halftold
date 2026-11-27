@@ -1,36 +1,41 @@
 <script lang="ts">
-	import type { Movie } from '#lib/data/movies.js';
+	import { normalize, type Title } from '#lib/data/titles.js';
 
 	type Props = {
-		movies: Movie[];
+		/** Everything suggestable, answers and decoys alike. */
+		titles: Title[];
 		exclude: string[];
 		disabled?: boolean;
 		onguess: (id: string) => void;
 	};
 
-	let { movies, exclude, disabled = false, onguess }: Props = $props();
+	let { titles, exclude, disabled = false, onguess }: Props = $props();
 
 	const listId = 'guess-options';
+	/** Shorter queries list too much of the catalog to be useful. */
+	const MIN_QUERY = 2;
 
 	let query = $state('');
 	let open = $state(false);
 	let active = $state(0);
 	let input = $state<HTMLInputElement>();
 
+	const searchable = $derived(titles.map((t) => ({ ...t, key: normalize(t.title) })));
+
 	const options = $derived.by(() => {
-		const q = query.trim().toLowerCase();
-		if (!q) return [];
-		return movies
-			.filter((m) => !exclude.includes(m.id) && m.title.toLowerCase().includes(q))
+		const q = normalize(query);
+		if (q.length < MIN_QUERY) return [];
+		return searchable
+			.filter((t) => !exclude.includes(t.id) && t.key.includes(q))
 			.sort((a, b) => {
-				const as = a.title.toLowerCase().startsWith(q) ? 0 : 1;
-				const bs = b.title.toLowerCase().startsWith(q) ? 0 : 1;
-				return as - bs || a.title.localeCompare(b.title);
+				const as = a.key.startsWith(q) ? 0 : 1;
+				const bs = b.key.startsWith(q) ? 0 : 1;
+				return as - bs || a.title.localeCompare(b.title) || a.year - b.year;
 			})
-			.slice(0, 6);
+			.slice(0, 8);
 	});
 
-	function choose(movie: Movie) {
+	function choose(movie: Title) {
 		query = '';
 		open = false;
 		active = 0;
