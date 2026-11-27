@@ -13,8 +13,8 @@
 	/* The ticket is printed card stock: it stays cream in both themes. */
 	--color-ticket: #fffaf1;
 	--color-ticket-ink: #1d1612;
-	--font-display: 'Fraunces', 'Cooper Black', Georgia, serif;
-	--font-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Fraunces Variable', 'Cooper Black', Georgia, serif;
+	--font-sans: 'Rubik Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Courier Prime', 'Courier New', ui-monospace, monospace;
 }
 
