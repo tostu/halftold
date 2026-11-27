@@ -131,7 +131,25 @@ body {
 	}
 }
 
-/* Logo letters are bulbs: "told" powers on one by one, two of them are worn out. */
+/* Marquee logo: warm bulb glow, no outline. Deeper amber on cream so it still reads. */
+.marquee-lit {
+	--marquee: #c98a12;
+	color: var(--marquee);
+	text-shadow:
+		0 0 1px color-mix(in oklab, var(--marquee) 60%, transparent),
+		0 0 12px color-mix(in oklab, var(--color-gold) 45%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+	.marquee-lit {
+		--marquee: var(--color-gold);
+	}
+}
+/* The footer is dark in both themes. */
+.on-dark .marquee-lit {
+	--marquee: var(--color-gold);
+}
+
+/* Each letter is a bulb: they power on one by one, two in "TOLD" are worn out. */
 .bulb {
 	display: inline-block;
 	animation: bulb-on 900ms var(--bulb-delay, 0ms) both;

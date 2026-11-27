@@ -8,7 +8,7 @@
 
 <footer class="mt-auto pt-20 pb-6">
 	<div
-		class="shell grid gap-10 rounded-[28px] bg-ticket-ink px-6 py-10 text-ticket sm:grid-cols-[1.5fr_1fr_1fr] sm:px-10 dark:bg-card"
+		class="shell on-dark grid gap-10 rounded-[28px] bg-ticket-ink px-6 py-10 text-ticket sm:grid-cols-[1.5fr_1fr_1fr] sm:px-10 dark:bg-card"
 	>
 		<div>
 			<p class="text-3xl"><Logo /></p>

@@ -1,27 +1,38 @@
 <script lang="ts">
 	/**
-	 * Wordmark in the soft display face. "told" is the marquee part: accent colored,
-	 * and two of its letters are worn-out bulbs that sputter now and then.
+	 * Marquee logo. "HALF" burns steady, "TOLD" is lit too, but two of its
+	 * bulbs are close to dying and sputter now and then on their own loops.
 	 */
-	type Letter = { char: string; loop?: number };
+	type Bulb = { letter: string; loop?: number; kind?: 'dying' };
 
-	const told: Letter[] = [
-		{ char: 't' },
-		{ char: 'o', loop: 7.3 },
-		{ char: 'l' },
-		{ char: 'd', loop: 11.9 }
+	const words: { id: string; bulbs: Bulb[] }[] = [
+		{
+			id: 'half',
+			bulbs: [{ letter: 'H' }, { letter: 'a' }, { letter: 'l' }, { letter: 'f' }]
+		},
+		{
+			id: 'told',
+			bulbs: [
+				{ letter: 't' },
+				{ letter: 'o', loop: 7.3, kind: 'dying' },
+				{ letter: 'l' },
+				{ letter: 'd', loop: 11.9, kind: 'dying' }
+			]
+		}
 	];
 </script>
 
-<span class="font-display leading-none font-black tracking-tight">
+<span class="font-display leading-none font-black tracking-tight uppercase">
 	<span class="sr-only">Halftold</span>
-	<span aria-hidden="true">
-		Half<span class="text-accent"
-			>{#each told as letter, i (i)}<span
-					class="bulb {letter.loop ? 'bulb-dying' : ''}"
-					style:--bulb-delay="{i * 90}ms"
-					style:--bulb-loop={letter.loop ? `${letter.loop}s` : undefined}>{letter.char}</span
-				>{/each}</span
-		>
+	<span class="marquee-lit inline-flex items-baseline" aria-hidden="true">
+		{#each words as word, w (word.id)}
+			{#each word.bulbs as bulb, i (i)}
+				<span
+					class="bulb {bulb.kind ? `bulb-${bulb.kind}` : ''}"
+					style:--bulb-delay="{(w * 4 + i) * 90}ms"
+					style:--bulb-loop={bulb.loop ? `${bulb.loop}s` : undefined}>{bulb.letter}</span
+				>
+			{/each}
+		{/each}
 	</span>
 </span>
