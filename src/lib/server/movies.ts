@@ -306,5 +306,305 @@ export const movies: Movie[] = [
 			'A Mexican boy ends up in the Land of the Dead on Day of the Dead.',
 			'Remember me. Miguel. Marigold bridge.'
 		]
+	},
+	{
+		id: 'shawshank',
+		title: 'The Shawshank Redemption',
+		year: 1994,
+		descriptions: [
+			'Banker gets into tax consulting and spends twenty years redecorating his room. Leaves through the plumbing.',
+			'Innocent man in prison does the guards’ taxes and digs a tunnel with a tiny hammer.',
+			'Andy Dufresne and Red. Rita Hayworth poster. Get busy living.'
+		]
+	},
+	{
+		id: 'die-hard',
+		title: 'Die Hard',
+		year: 1988,
+		descriptions: [
+			'Man visits his wife’s office Christmas party. Forgets to bring shoes.',
+			'New York cop fights a gang of thieves alone in a Los Angeles skyscraper.',
+			'John McClane. Nakatomi Plaza. Yippee-ki-yay.'
+		]
+	},
+	{
+		id: 'ratatouille',
+		title: 'Ratatouille',
+		year: 2007,
+		descriptions: [
+			'Restaurant has a serious pest problem. Food critic loves it.',
+			'A rat who dreams of cooking controls a clumsy kitchen boy by pulling his hair.',
+			'Remy. Paris. Anyone can cook.'
+		]
+	},
+	{
+		id: 'the-sixth-sense',
+		title: 'The Sixth Sense',
+		year: 1999,
+		descriptions: [
+			'Therapist takes on a new young patient. His wife is giving him the silent treatment.',
+			'A troubled boy confides in a child psychologist that he sees ghosts.',
+			'I see dead people. Bruce Willis. Twist ending.'
+		]
+	},
+	{
+		id: 'groundhog-day',
+		title: 'Groundhog Day',
+		year: 1993,
+		descriptions: [
+			'Weatherman goes on a one-day work trip. It takes much longer than planned.',
+			'Cynical TV weatherman relives the same day in a small town over and over.',
+			'Bill Murray. Punxsutawney Phil. I Got You Babe.'
+		]
+	},
+	{
+		id: 'cast-away',
+		title: 'Cast Away',
+		year: 2000,
+		descriptions: [
+			'Delivery man is very late with a package. His new best friend is sports equipment.',
+			'Courier is stranded on a deserted island after a plane crash for four years.',
+			'Tom Hanks. Wilson! Making fire.'
+		]
+	},
+	{
+		id: 'the-terminator',
+		title: 'The Terminator',
+		year: 1984,
+		descriptions: [
+			'Two men travel a very long way to meet the same waitress. One of them is persistent.',
+			'A cyborg is sent back in time to kill the mother of a future rebel leader.',
+			'Arnold Schwarzenegger. I’ll be back. Skynet.'
+		]
+	},
+	{
+		id: 'alien',
+		title: 'Alien',
+		year: 1979,
+		descriptions: [
+			'Truckers stop to answer a call for help. One of them gets indigestion at dinner.',
+			'A creature hunts the crew of a mining spaceship one by one. The cat is fine.',
+			'Ripley. Chestburster. In space no one can hear you scream.'
+		]
+	},
+	{
+		id: 'raiders',
+		title: 'Indiana Jones and the Raiders of the Lost Ark',
+		year: 1981,
+		descriptions: [
+			'Professor skips a semester to pick up a box. The government puts it in storage.',
+			'Archaeologist races Nazis across the world to find the Ark of the Covenant.',
+			'Indy. Whip and fedora. Rolling boulder. Why did it have to be snakes.'
+		]
+	},
+	{
+		id: 'mrs-doubtfire',
+		title: 'Mrs. Doubtfire',
+		year: 1993,
+		descriptions: [
+			'Unemployed dad finds new work in childcare. His ex-wife does not recognize the applicant.',
+			'Actor disguises himself as an elderly British housekeeper to see his own children.',
+			'Robin Williams. Hellooo! Face in the cake.'
+		]
+	},
+	{
+		id: 'monsters-inc',
+		title: 'Monsters, Inc.',
+		year: 2001,
+		descriptions: [
+			'Energy company has a workplace safety incident involving a toddler.',
+			'Two monsters who scare kids to power their city must return a little girl home.',
+			'Sully, Mike and Boo. Kitty! Closet doors.'
+		]
+	},
+	{
+		id: 'wall-e',
+		title: 'WALL-E',
+		year: 2008,
+		descriptions: [
+			'Janitor works alone for 700 years, then falls for a coworker who shoots at things.',
+			'Trash-compacting robot follows a sleek probe into space and finds very lazy humans.',
+			'EVE. Pixar robot. Hello, Dolly.'
+		]
+	},
+	{
+		id: 'the-shining',
+		title: 'The Shining',
+		year: 1980,
+		descriptions: [
+			'Writer takes a quiet seasonal job to finish his book. Productivity is poor.',
+			'Family looks after an empty mountain hotel all winter. Father slowly loses his mind.',
+			'Here’s Johnny! Twins in the hallway. All work and no play.'
+		]
+	},
+	{
+		id: 'ferris-bueller',
+		title: 'Ferris Bueller’s Day Off',
+		year: 1986,
+		descriptions: [
+			'Teenager calls in sick. Ends up singing on a parade float.',
+			'High schooler skips school with two friends in Chicago and ruins a Ferrari.',
+			'Bueller? Bueller? Twist and Shout. Save Ferris.'
+		]
+	},
+	{
+		id: 'beauty-and-the-beast',
+		title: 'Beauty and the Beast',
+		year: 1991,
+		descriptions: [
+			'Woman swaps places with her dad in a hostage situation. Develops feelings for the kidnapper.',
+			'Bookish girl falls for a cursed prince in a castle full of talking furniture.',
+			'Belle. Be our guest. Enchanted rose.'
+		]
+	},
+	{
+		id: 'aladdin',
+		title: 'Aladdin',
+		year: 1992,
+		descriptions: [
+			'Street thief pretends to be rich to impress a woman. His best friend is blue.',
+			'A poor young man finds a magic lamp and tries to win a princess.',
+			'Genie. Jasmine. A whole new world.'
+		]
+	},
+	{
+		id: 'mulan',
+		title: 'Mulan',
+		year: 1998,
+		descriptions: [
+			'Young woman takes her dad’s place at work. Gives herself a haircut with a sword.',
+			'A girl disguises herself as a man to fight in the army instead of her father.',
+			'Mushu. I’ll make a man out of you. Reflection.'
+		]
+	},
+	{
+		id: 'top-gun',
+		title: 'Top Gun',
+		year: 1986,
+		descriptions: [
+			'Two coworkers compete at a training course. Volleyball is involved.',
+			'Hotshot Navy pilot attends an elite flight school and loses his wingman.',
+			'Maverick and Goose. I feel the need for speed.'
+		]
+	},
+	{
+		id: 'rocky',
+		title: 'Rocky',
+		year: 1976,
+		descriptions: [
+			'Debt collector prepares for a big appointment by punching meat. Loses anyway.',
+			'Small-time Philadelphia boxer gets a shot at the heavyweight champion.',
+			'Adrian! Running up the museum steps. Gonna Fly Now.'
+		]
+	},
+	{
+		id: 'pirates',
+		title: 'Pirates of the Caribbean: The Curse of the Black Pearl',
+		year: 2003,
+		descriptions: [
+			'Blacksmith and a drunk steal a boat together. Everybody wants one particular coin.',
+			'Eccentric pirate helps a blacksmith rescue the governor’s daughter from cursed sailors.',
+			'Captain Jack Sparrow. Why is the rum gone.'
+		]
+	},
+	{
+		id: 'men-in-black',
+		title: 'Men in Black',
+		year: 1997,
+		descriptions: [
+			'New government hire gives up his name and identity. The dress code is very strict.',
+			'Secret agents police aliens living on Earth and erase witnesses’ memories.',
+			'Will Smith and Tommy Lee Jones. The neuralyzer flash.'
+		]
+	},
+	{
+		id: 'the-incredibles',
+		title: 'The Incredibles',
+		year: 2004,
+		descriptions: [
+			'Insurance clerk has a midlife crisis, takes a secret side job and gets back in shape.',
+			'A family of retired superheroes is forced back into action by a former fan.',
+			'No capes! Edna Mode. Mr. Incredible.'
+		]
+	},
+	{
+		id: 'get-out',
+		title: 'Get Out',
+		year: 2017,
+		descriptions: [
+			'Young man meets his girlfriend’s parents. They like him. They like him a lot.',
+			'A photographer visits his girlfriend’s family estate. Hypnosis with a teacup.',
+			'Jordan Peele. The Sunken Place.'
+		]
+	},
+	{
+		id: 'parasite',
+		title: 'Parasite',
+		year: 2019,
+		descriptions: [
+			'Family of four all find jobs at the same house. Lots of hiring by referral.',
+			'A poor Korean family cons its way into working for a rich household. The basement has a secret.',
+			'Bong Joon-ho. Jessica, only child, Illinois, Chicago. Ram-don.'
+		]
+	},
+	{
+		id: 'the-princess-bride',
+		title: 'The Princess Bride',
+		year: 1987,
+		descriptions: [
+			'Grandpa reads a book to a sick kid. Kid complains about the kissing.',
+			'A farm boy turned pirate rescues a princess with help from a giant and a swordsman.',
+			'Inconceivable! As you wish. My name is Inigo Montoya.'
+		]
+	},
+	{
+		id: 'interstellar',
+		title: 'Interstellar',
+		year: 2014,
+		descriptions: [
+			'Dad misses most of his daughter’s childhood because of a work trip. Blames the bookshelf.',
+			'Astronauts travel through a wormhole looking for a new home as Earth dies of dust.',
+			'Matthew McConaughey. Murph. Huge waves on a water planet.'
+		]
+	},
+	{
+		id: 'the-social-network',
+		title: 'The Social Network',
+		year: 2010,
+		descriptions: [
+			'Student builds a website after a breakup. Loses friends, gains lawsuits.',
+			'Harvard student founds a social media site and is sued by his best friend and twins.',
+			'Mark Zuckerberg. Facebook. The Winklevoss twins.'
+		]
+	},
+	{
+		id: 'spirited-away',
+		title: 'Spirited Away',
+		year: 2001,
+		descriptions: [
+			'Girl takes a job at a bathhouse to pay off her parents’ restaurant bill.',
+			'Girl is trapped in a spirit world after her parents turn into pigs.',
+			'Chihiro. No-Face. Studio Ghibli.'
+		]
+	},
+	{
+		id: 'mad-max-fury-road',
+		title: 'Mad Max: Fury Road',
+		year: 2015,
+		descriptions: [
+			'Group drives two hours to a place, decides it is bad, and drives back.',
+			'Drifter helps a warrior free five wives from a tyrant in a desert car chase.',
+			'Furiosa. Immortan Joe. Flame-throwing guitar. Witness me.'
+		]
+	},
+	{
+		id: 'twilight',
+		title: 'Twilight',
+		year: 2008,
+		descriptions: [
+			'Teenager moves to a rainy town. Her new boyfriend is 104 and watches her sleep.',
+			'A girl falls in love with a vampire at her high school.',
+			'Bella and Edward. Sparkling in the sun.'
+		]
 	}
 ];
