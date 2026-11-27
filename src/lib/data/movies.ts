@@ -1,0 +1,310 @@
+export type Movie = {
+	id: string;
+	title: string;
+	year: number;
+	/** Worst description first, most helpful last. */
+	descriptions: [string, string, string];
+};
+
+export const movies: Movie[] = [
+	{
+		id: 'titanic',
+		title: 'Titanic',
+		year: 1997,
+		descriptions: [
+			'Old woman tells a story about jewelry. Everyone knows how it ends.',
+			'Rich girl meets poor boy on a ship. Boat meets ice. Door is big enough for two. Allegedly.',
+			'Jack and Rose. Draw me like one of your French girls. King of the world.'
+		]
+	},
+	{
+		id: 'jaws',
+		title: 'Jaws',
+		year: 1975,
+		descriptions: [
+			'Man is concerned about swimming. Town does not listen.',
+			'Beach town has a fish problem. Mayor says the beaches stay open.',
+			"You're gonna need a bigger boat."
+		]
+	},
+	{
+		id: 'the-lion-king',
+		title: 'The Lion King',
+		year: 1994,
+		descriptions: [
+			'Family dispute over real estate. Uncle is not nice. Dad falls from a cliff.',
+			'Young cat runs away after a family tragedy, befriends a pig and a meerkat.',
+			'Simba. Hakuna Matata. Circle of life.'
+		]
+	},
+	{
+		id: 'finding-nemo',
+		title: 'Finding Nemo',
+		year: 2003,
+		descriptions: [
+			'Anxious parent loses child. Meets forgetful stranger. Ends up in Sydney.',
+			'Clownfish crosses the ocean with a blue fish who has short-term memory loss.',
+			'Just keep swimming. Dentist office aquarium.'
+		]
+	},
+	{
+		id: 'the-matrix',
+		title: 'The Matrix',
+		year: 1999,
+		descriptions: [
+			'Office worker takes a pill. Learns his life is a lie. Wears sunglasses indoors.',
+			'Hacker named Neo is told the world is a simulation. Choose red or blue.',
+			'Morpheus. Bullet time. There is no spoon.'
+		]
+	},
+	{
+		id: 'home-alone',
+		title: 'Home Alone',
+		year: 1990,
+		descriptions: [
+			'Child is left at home. Burglars have a bad Christmas.',
+			'Family forgets a kid when flying to Paris. Two thieves target his house.',
+			'Kevin McCallister. Paint cans. Aftershave scream.'
+		]
+	},
+	{
+		id: 'forrest-gump',
+		title: 'Forrest Gump',
+		year: 1994,
+		descriptions: [
+			'Man sits on a bench and talks about shoes. Strangers are patient.',
+			'Slow-witted man accidentally takes part in every major event of American history.',
+			'Life is like a box of chocolates. Run, Forrest, run.'
+		]
+	},
+	{
+		id: 'jurassic-park',
+		title: 'Jurassic Park',
+		year: 1993,
+		descriptions: [
+			'Theme park opens without proper safety checks. Fence fails.',
+			'Billionaire clones extinct animals for an island attraction. Power goes out.',
+			'Life finds a way. Hold on to your butts. T. rex in the rain.'
+		]
+	},
+	{
+		id: 'star-wars',
+		title: 'Star Wars',
+		year: 1977,
+		descriptions: [
+			'Farm boy buys two robots. Gets a haircut from an old man. Family problems follow.',
+			'Rebels steal plans for a moon-sized weapon. Empire is displeased.',
+			'Luke, Leia, Han. I am your father (in the sequel). May the Force be with you.'
+		]
+	},
+	{
+		id: 'shrek',
+		title: 'Shrek',
+		year: 2001,
+		descriptions: [
+			'Man wants his house back. Gets a roommate who talks too much.',
+			'Grumpy swamp dweller rescues a princess for a short lord. Donkey tags along.',
+			'Ogres are like onions. Somebody once told me.'
+		]
+	},
+	{
+		id: 'toy-story',
+		title: 'Toy Story',
+		year: 1995,
+		descriptions: [
+			'Two men argue about who is the favorite. One of them cannot fly. It is falling with style.',
+			'A cowboy doll and a space ranger action figure get lost on the way to a moving truck.',
+			'Woody. Buzz Lightyear. You got a friend in me.'
+		]
+	},
+	{
+		id: 'the-godfather',
+		title: 'The Godfather',
+		year: 1972,
+		descriptions: [
+			'Family dinner goes badly. Someone wakes up with a horse.',
+			'Youngest son tries to stay out of the family business. He does not succeed.',
+			'Vito Corleone. An offer you cannot refuse.'
+		]
+	},
+	{
+		id: 'harry-potter',
+		title: "Harry Potter and the Sorcerer's Stone",
+		year: 2001,
+		descriptions: [
+			'Boy lives under the stairs. Receives mail from an owl. Takes a train from a wall.',
+			'Orphan finds out he is a wizard, goes to a boarding school with moving staircases.',
+			'Hogwarts. Hermione. Voldemort. Platform nine and three quarters.'
+		]
+	},
+	{
+		id: 'lord-of-the-rings',
+		title: 'The Lord of the Rings: The Fellowship of the Ring',
+		year: 2001,
+		descriptions: [
+			'Short man walks a very long way to throw away jewelry. A tall man tries to help.',
+			'A group of nine sets out to destroy a ring in a volcano. A wizard falls off a bridge.',
+			'Frodo, Gandalf, Aragorn. One does not simply walk into Mordor.'
+		]
+	},
+	{
+		id: 'back-to-the-future',
+		title: 'Back to the Future',
+		year: 1985,
+		descriptions: [
+			'Teenager borrows a vehicle from an older friend. Meets his mom. Awkward.',
+			'A teen travels to 1955 in a time machine and accidentally interferes with his parents meeting.',
+			'DeLorean. 88 miles per hour. Great Scott.'
+		]
+	},
+	{
+		id: 'frozen',
+		title: 'Frozen',
+		year: 2013,
+		descriptions: [
+			'Sisters have a disagreement about doors. Weather suffers.',
+			'A queen with ice powers flees her kingdom. Her sister and a snowman follow.',
+			'Let it go. Do you want to build a snowman. Elsa and Anna.'
+		]
+	},
+	{
+		id: 'the-lion-witch',
+		title: 'The Lion, the Witch and the Wardrobe',
+		year: 2005,
+		descriptions: [
+			'Children play hide and seek. Furniture is the problem.',
+			'Four siblings find a snowy world through a closet. An animal gives its life.',
+			'Narnia. Aslan. Always winter, never Christmas.'
+		]
+	},
+	{
+		id: 'psycho',
+		title: 'Psycho',
+		year: 1960,
+		descriptions: [
+			'Woman stays at a hotel. Shower is the highlight.',
+			'Thief hides at a roadside motel run by a man who lives with his mother.',
+			'Norman Bates. Screeching violins. Shower scene.'
+		]
+	},
+	{
+		id: 'the-silence-of-the-lambs',
+		title: 'The Silence of the Lambs',
+		year: 1991,
+		descriptions: [
+			'Young agent has dinner with a doctor. He mentions liver.',
+			'FBI trainee gets help from an imprisoned psychiatrist to catch another killer.',
+			'Hannibal Lecter. Clarice Starling. Fava beans and a nice Chianti.'
+		]
+	},
+	{
+		id: 'fight-club',
+		title: 'Fight Club',
+		year: 1999,
+		descriptions: [
+			'Man with insomnia joins a support group. Makes soap. Does not talk about it.',
+			'Office worker and a soap salesman start an underground boxing league. Plot twist.',
+			'Tyler Durden. First rule: you do not talk about it.'
+		]
+	},
+	{
+		id: 'inception',
+		title: 'Inception',
+		year: 2010,
+		descriptions: [
+			'Men sleep on a plane. Things get very complicated very quickly. A spinning top.',
+			'Thieves enter dreams within dreams to plant an idea in a businessman.',
+			'Cobb. BRAAAM. We need to go deeper.'
+		]
+	},
+	{
+		id: 'the-dark-knight',
+		title: 'The Dark Knight',
+		year: 2008,
+		descriptions: [
+			'Man in costume deals with a man in worse makeup. A hospital does not go well.',
+			'Gotham vigilante faces a chaotic criminal who wants to watch the city burn.',
+			'Batman versus Joker. Why so serious.'
+		]
+	},
+	{
+		id: 'e-t',
+		title: 'E.T. the Extra-Terrestrial',
+		year: 1982,
+		descriptions: [
+			'Boy befriends a visitor. Visitor wants to call home but only has a Speak and Spell.',
+			'Alien stranded on Earth hides in a boy’s closet among stuffed animals.',
+			'E.T. phone home. Bicycles flying across the moon.'
+		]
+	},
+	{
+		id: 'ghostbusters',
+		title: 'Ghostbusters',
+		year: 1984,
+		descriptions: [
+			'Men with backpacks provide a pest control service. Do not cross the streams.',
+			'Scientists lose their university jobs and start a ghost removal business in New York.',
+			'Who you gonna call. Slimer. Stay Puft Marshmallow Man.'
+		]
+	},
+	{
+		id: 'the-wizard-of-oz',
+		title: 'The Wizard of Oz',
+		year: 1939,
+		descriptions: [
+			'Girl is hit on the head. Meets three colleagues. They all want things from their boss.',
+			'A tornado takes a girl and her dog to a colorful land. She follows a yellow path.',
+			'Dorothy. Toto. There is no place like home.'
+		]
+	},
+	{
+		id: 'up',
+		title: 'Up',
+		year: 2009,
+		descriptions: [
+			'Elderly man ties balloons to his house and goes on holiday. A child is stuck on the porch.',
+			'Old widower flies to South America with a Wilderness Explorer in a floating house.',
+			'Carl, Russell, and Dug the dog. Squirrel!'
+		]
+	},
+	{
+		id: 'gladiator',
+		title: 'Gladiator',
+		year: 2000,
+		descriptions: [
+			'Man in skirt is unhappy about the management. Wheat is involved.',
+			'Roman general becomes a slave and fights in the arena to avenge his family.',
+			'Are you not entertained. Maximus. Strength and honor.'
+		]
+	},
+	{
+		id: 'pulp-fiction',
+		title: 'Pulp Fiction',
+		year: 1994,
+		descriptions: [
+			'Two men discuss hamburgers. Later, a briefcase glows.',
+			'Hitmen, a boxer, and a mob boss wife in intertwined stories. Royale with cheese.',
+			'Vincent Vega and Jules. Tarantino. Dance contest at Jack Rabbit Slim’s.'
+		]
+	},
+	{
+		id: 'the-truman-show',
+		title: 'The Truman Show',
+		year: 1998,
+		descriptions: [
+			'Man lives in a nice town. His neighbors are very friendly. Suspiciously friendly.',
+			'Insurance salesman realizes his whole life is a TV show broadcast to the world.',
+			'Good morning, and in case I don’t see ya: good afternoon, good evening, and good night.'
+		]
+	},
+	{
+		id: 'coco',
+		title: 'Coco',
+		year: 2017,
+		descriptions: [
+			'Boy plays guitar. Family disapproves. Skeletons are friendly.',
+			'A Mexican boy ends up in the Land of the Dead on Day of the Dead.',
+			'Remember me. Miguel. Marigold bridge.'
+		]
+	}
+];

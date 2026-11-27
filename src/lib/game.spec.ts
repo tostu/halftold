@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest';
+import { Game, MAX_GUESSES, POINTS } from './game.svelte';
+import type { Movie } from '#lib/data/movies.js';
+
+const movies: Movie[] = ['a', 'b', 'c', 'd'].map((id) => ({
+	id,
+	title: `Title-${id}`,
+	year: 2000,
+	descriptions: [`${id}1`, `${id}2`, `${id}3`]
+}));
+
+const memoryStorage = () => {
+	const data = new Map<string, string>();
+	return {
+		getItem: (k: string) => data.get(k) ?? null,
+		setItem: (k: string, v: string) => void data.set(k, v)
+	};
+};
+
+const make = (storage = memoryStorage()) => new Game({ movies, random: () => 0.5, storage });
+
+const wrongId = (g: Game, skip: string[] = []) =>
+	movies.find((m) => m.id !== g.current.id && !skip.includes(m.id))!.id;
+
+describe('Game', () => {
+	it('starts with the first hint only', () => {
+		const g = make();
+		expect(g.visibleHints).toHaveLength(1);
+		expect(g.status).toBe('playing');
+	});
+
+	it('reveals more hints per wrong guess', () => {
+		const g = make();
+		const w1 = wrongId(g);
+		g.guess(w1);
+		expect(g.visibleHints).toHaveLength(2);
+		g.guess(wrongId(g, [w1]));
+		expect(g.visibleHints).toHaveLength(3);
+		expect(g.status).toBe('playing');
+	});
+
+	it('awards 100/60/30 points by guess number', () => {
+		for (let wrong = 0; wrong < MAX_GUESSES; wrong++) {
+			const g = make();
+			const used: string[] = [];
+			for (let i = 0; i < wrong; i++) {
+				const w = wrongId(g, used);
+				used.push(w);
+				g.guess(w);
+			}
+			g.guess(g.current.id);
+			expect(g.status).toBe('won');
+			expect(g.lastPoints).toBe(POINTS[wrong]);
+			expect(g.score).toBe(POINTS[wrong]);
+		}
+	});
+
+	it('loses after max wrong guesses and resets streak', () => {
+		const g = make();
+		g.guess(g.current.id);
+		expect(g.streak).toBe(1);
+		g.next();
+		const used: string[] = [];
+		for (let i = 0; i < MAX_GUESSES; i++) {
+			const w = wrongId(g, used);
+			used.push(w);
+			g.guess(w);
+		}
+		expect(g.status).toBe('lost');
+		expect(g.streak).toBe(0);
+		expect(g.best).toBe(1);
+	});
+
+	it('ignores repeated guesses and guesses after round end', () => {
+		const g = make();
+		const w = wrongId(g);
+		g.guess(w);
+		g.guess(w);
+		expect(g.guesses).toHaveLength(1);
+		g.guess(g.current.id);
+		g.guess(w === 'a' ? 'b' : 'a');
+		expect(g.status).toBe('won');
+	});
+
+	it('does not repeat a movie until all were seen', () => {
+		const g = make();
+		const seen = new Set([g.current.id]);
+		for (let i = 1; i < movies.length; i++) {
+			g.next();
+			seen.add(g.current.id);
+		}
+		expect(seen.size).toBe(movies.length);
+	});
+
+	it('persists best streak and score', () => {
+		const storage = memoryStorage();
+		const g = make(storage);
+		g.guess(g.current.id);
+		const g2 = make(storage);
+		expect(g2.best).toBe(1);
+		expect(g2.score).toBe(100);
+	});
+
+	it('counts rounds', () => {
+		const g = make();
+		expect(g.round).toBe(1);
+		g.next();
+		expect(g.round).toBe(2);
+	});
+
+	it('builds a spoiler-free share text', () => {
+		const g = make();
+		g.guess(wrongId(g));
+		g.guess(g.current.id);
+		const text = g.shareText('https://example.test');
+		expect(text).toContain('60 pts');
+		expect(text).toContain('▮▮▯');
+		expect(text).not.toContain(g.current.title);
+		expect(text.endsWith('https://example.test')).toBe(true);
+
+		g.next();
+		g.giveUp();
+		expect(g.shareText('u')).toContain('✖✖✖');
+	});
+
+	it('reads stats saved under the old weirdmovieguess key', () => {
+		const storage = memoryStorage();
+		storage.setItem('weirdmovieguess:v1', JSON.stringify({ streak: 2, best: 5, score: 12 }));
+		const g = make(storage);
+		expect(g.best).toBe(5);
+		expect(g.score).toBe(12);
+		g.guess(g.current.id);
+		expect(JSON.parse(storage.getItem('halftold:v1')!).score).toBe(112);
+	});
+
+	it('give up counts as loss', () => {
+		const g = make();
+		g.giveUp();
+		expect(g.status).toBe('lost');
+		expect(g.streak).toBe(0);
+	});
+});
